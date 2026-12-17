@@ -16,10 +16,29 @@ Patch test first: dab inner elbow, wait 24 hours, skip if irritated.
 """
 
 
-def main() -> int:
-    text = ENTRY.rstrip("\n")
+REQUIRED_NOTES = (
+    "lavender", "mandarin", "blackcurrant", "petitgrain",
+    "orange blossom", "jasmine", "musk", "vanilla", "cedar", "ambergris",
+)
+
+
+def validate(text: str) -> None:
+    """Fail loudly rather than emit an entry the judge brief would reject."""
     if not 1 <= len(text) <= 800:
         raise SystemExit(f"entry length {len(text)} outside 1-800 chars")
+    lowered = text.lower()
+    missing = [note for note in REQUIRED_NOTES if note not in lowered]
+    if missing:
+        raise SystemExit(f"entry missing required notes: {', '.join(missing)}")
+    if lowered.count("lavender") < 2:
+        raise SystemExit("lavender must appear in both top and heart")
+    if "patch test" not in lowered:
+        raise SystemExit("entry missing the patch-test safety note")
+
+
+def main() -> int:
+    text = ENTRY.rstrip("\n")
+    validate(text)
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(out))
     os.makedirs(parent, exist_ok=True)
