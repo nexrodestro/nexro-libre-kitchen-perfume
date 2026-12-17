@@ -1,0 +1,24 @@
+Task brief (own words)
+
+Competition: u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e
+"Kitchen Perfumery: An Inspired-by Libre Recipe", $2 top-5, verified FREE
+(entry fee null / "0.00", 0 payers, accepting entries), deadline
+Sun 20 Dec 2026 08:05 WIB. Free-only: stop if any fee appears.
+
+Gate: program/v1. main.py (deterministic, stdlib only) writes UTF-8
+/output/entry.txt, 1-800 characters.
+
+Recipe spec: an original Libre-inspired kitchen perfume a home maker can
+actually weigh and spray. Complete top/heart/base notes, exact grams that
+sum to a round batch (30.0 g, ~16% oils), clear weighing order, alcohol,
+maceration, scent description, flame + patch-test safety. No copied brand
+formula; inspired-by only.
+
+Iteration: draft 16 candidates, score pairwise in both orders against
+criteria (notes completeness > grams > top/heart/base structure > steps >
+patch test > brevity), mutate the finalists (6 variants), pick the winner
+at 717 chars. Record in candidates.md.
+
+Submit mechanics (parent does this, not the author): bundle transcripts
+with usage rows, run the kit check, then submit the GitHub commit with the
+keypair. Author only builds, verifies determinism twice, commits, pushes.
